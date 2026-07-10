@@ -1,11 +1,11 @@
-# 🚀 Deployment Guide — Wazuh Custom Detection Ruleset
+#  Deployment Guide — Wazuh Custom Detection Ruleset
 
 > Covers deployment on a Wazuh v4.14.x cluster (single-node or multi-node).  
 > Tested on: **Wazuh v4.14.5 · 3-node cluster · Windows 11 endpoint with Sysmon**
 
 ---
 
-## 📋 Prerequisites
+##  Prerequisites
 
 Before deploying these rules, ensure the following are in place:
 
@@ -28,12 +28,12 @@ Before deploying these rules, ensure the following are in place:
 
 ---
 
-## 🗂️ Step 1 — Prepare the Rule Files
+##  Step 1 — Prepare the Rule Files
 
 Clone the repository or download the rule files:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/wazuh-detection-rules.git
+git clone https://github.com/BharathB-1905/wazuh-detection-rules.git
 cd wazuh-detection-rules/rules
 ```
 
@@ -50,7 +50,7 @@ rdp_usb_print_rules.xml
 
 ---
 
-## 📤 Step 2 — Transfer Rules to Wazuh Manager
+##  Step 2 — Transfer Rules to Wazuh Manager
 
 ### Option A — SCP (recommended)
 
@@ -74,7 +74,7 @@ sudo cp rules/*.xml /var/ossec/etc/rules/
 
 ---
 
-## 🔐 Step 3 — Set Correct Ownership and Permissions
+##  Step 3 — Set Correct Ownership and Permissions
 
 ```bash
 sudo chown root:wazuh /var/ossec/etc/rules/powershell_rules.xml
@@ -96,7 +96,7 @@ ls -la /var/ossec/etc/rules/ | grep -E "powershell|network|task|fim|rdp"
 
 ---
 
-## ✅ Step 4 — Validate Rule Syntax
+##  Step 4 — Validate Rule Syntax
 
 Always validate before restarting the manager:
 
@@ -114,7 +114,7 @@ sudo /var/ossec/bin/ossec-logtest -t 2>&1 | grep -i "error\|warning"
 
 ---
 
-## 🔄 Step 5 — Restart Wazuh Manager
+##  Step 5 — Restart Wazuh Manager
 
 ```bash
 sudo systemctl restart wazuh-manager
@@ -128,7 +128,7 @@ sudo systemctl status wazuh-manager
 
 ---
 
-## 🔍 Step 6 — Verify Rules Are Loaded
+##  Step 6 — Verify Rules Are Loaded
 
 Check that your custom rule IDs appear in the loaded ruleset:
 
@@ -146,7 +146,7 @@ Paste a Sysmon Event 1 log entry and check if rule 200100 or similar fires. Type
 
 ---
 
-## 🖥️ Step 7 — Configure FIM on the Windows Agent
+##  Step 7 — Configure FIM on the Windows Agent
 
 The FIM rules (200600–200619) require File Integrity Monitoring to be configured on the agent. Edit the agent's `ossec.conf`:
 
@@ -186,7 +186,7 @@ Restart-Service -Name "Wazuh"
 
 ---
 
-## 📡 Step 8 — Configure Windows Audit Policy (on Endpoint)
+##  Step 8 — Configure Windows Audit Policy (on Endpoint)
 
 Enable the required audit categories via PowerShell (run as Administrator):
 
@@ -210,7 +210,7 @@ auditpol /get /category:*
 
 ---
 
-## 🔵 Step 9 — (Optional) Sysmon Deployment
+##  Step 9 — (Optional) Sysmon Deployment
 
 If Sysmon is not yet deployed on the Windows endpoint:
 
@@ -234,7 +234,7 @@ The Wazuh agent automatically ingests Sysmon events from the Windows Event Log (
 
 ---
 
-## 🧪 Step 10 — Test Rule Firing
+##  Step 10 — Test Rule Firing
 
 Run these safe test commands on the Windows endpoint to verify detection:
 
@@ -260,7 +260,7 @@ Expected: Alerts fire on rules 200300 (created) and 200302 (deleted).
 
 ---
 
-## 🗃️ Multi-Node Cluster Notes
+##  Multi-Node Cluster Notes
 
 If running a Wazuh cluster (manager + worker nodes), rules only need to be deployed on the **master manager node**. They are automatically synced to worker nodes.
 
@@ -279,7 +279,7 @@ ls /var/ossec/etc/rules/ | grep -E "^200"
 
 ---
 
-## 🛠️ Troubleshooting
+##  Troubleshooting
 
 | Issue | Fix |
 |-------|-----|
@@ -292,7 +292,7 @@ ls /var/ossec/etc/rules/ | grep -E "^200"
 
 ---
 
-## 📞 Support
+##  Support
 
 For issues specific to this ruleset, open a GitHub Issue with:
 - Wazuh version (`wazuh-manager --version`)
