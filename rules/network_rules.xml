@@ -10,10 +10,10 @@
   </rule>
 
   <!-- RULE 1: Shells and scripting engines connecting to the network -->
-  <rule id="200201" level="12">
+  <rule id="200201" level="9">
     <if_group>sysmon_event3</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)\\cmd\.exe$|\\powershell\.exe$|\\pwsh\.exe$|\\wscript\.exe$|\\cscript\.exe$|\\mshta\.exe$|\\wmic\.exe$</field>
-    <description>CRITICAL: Scripting engine initiated network connection | Process: $(win.eventdata.image) | Dest: $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <description>Scripting engine initiated network connection | Process: $(win.eventdata.image) | Dest: $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
     <group>network_shell,t1059,</group>
     <mitre><id>T1059</id><id>T1071</id></mitre>
   </rule>
@@ -67,8 +67,8 @@
   <!-- RULE 7: Unencrypted / Cleartext protocols (Telnet, FTP, TFTP) -->
   <rule id="200207" level="7">
     <if_group>sysmon_event3</if_group>
-    <field name="win.eventdata.destinationPort" type="pcre2">^21$|^23$|^69$</field>
-    <description>Cleartext protocol (FTP/Telnet/TFTP) network connection | Process: $(win.eventdata.image) | Port: $(win.eventdata.destinationPort)</description>
+    <field name="win.eventdata.destinationPort" type="pcre2">^23$|^69$</field>
+    <description>Cleartext protocol (Telnet/TFTP) network connection | Process: $(win.eventdata.image) | Port: $(win.eventdata.destinationPort)</description>
     <group>network_cleartext,t1048,</group>
     <mitre><id>T1048</id></mitre>
   </rule>
