@@ -84,8 +84,8 @@
  <rule id="200109" level="12">
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe$|\\pwsh\.exe$</field>
-    <field name="win.eventdata.commandLine" type="pcre2">(?i)MiniDumpWriteDump|Out-Minidump|comsvcs\.dll.*MiniDump|Stop-Process.*-Force</field>
-    <description>CRITICAL: PowerShell memory dump or aggressive process kill | User: $(win.eventdata.user) | CMD: $(win.eventdata.commandLine)</description>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)MiniDumpWriteDump|Out-Minidump|comsvcs\.dll.*MiniDump|Stop-Process.*(MsMpEng|wazuh|sysmon)</field>
+    <description>CRITICAL: PowerShell memory dump or security-process kill | User: $(win.eventdata.user) | CMD: $(win.eventdata.commandLine)</description>
     <group>powershell_memory_abuse,t1003.001,t1489,</group>
     <mitre>
       <id>T1003.001</id>
