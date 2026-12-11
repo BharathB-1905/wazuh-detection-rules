@@ -1,3 +1,5 @@
+<group name="mitre_coverage,windows,">
+
  <rule id="200800" level="9">
     <if_group>web</if_group>
     <match>JNDI|${jndi|class.module.classLoader|/vpn/../|%{(#</match>
@@ -117,3 +119,5 @@
     <group>impact,t1490,</group>
     <mitre><id>T1490</id></mitre>
   </rule>
+
+</group>
